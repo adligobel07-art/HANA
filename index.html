@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073d31">
+  <meta name="description" content="HANA - cita rasa autentik kuliner Gorontalo.">
+  <title>HANA — A Taste of Gorontalo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="HANA beranda">
+        <span class="brand-mark">✿</span>
+        <span>HANA<small>A Taste of Gorontalo</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <div class="navlinks">
+        <a href="#home">Home</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#about">About HANA</a>
+        <a href="#gorontalo">Gorontalo</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="cart-open" type="button" onclick="openCart()">🛒 Cart <span class="count" id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">Authentic Gorontalo Culinary</div>
+        <h1>Discover the Authentic Taste of <em>Gorontalo</em></h1>
+        <p>From the beautiful land of Gorontalo, bringing traditional flavors and authentic culinary heritage to your table.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#menu">Explore Our Menu <span>→</span></a>
+          <button class="btn btn-outline" type="button" onclick="openCart()">Order Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-head">
+        <div class="eyebrow">Made with heritage</div>
+        <h2>Our Signature Menu</h2>
+        <p>Kenali dan nikmati kekayaan cita rasa khas Gorontalo.</p>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="story">
+        <div>
+          <div class="eyebrow">Our story</div>
+          <h2>Rasa Tradisional, Cerita dari Gorontalo</h2>
+          <p>HANA hadir untuk membawa kekayaan kuliner Gorontalo lebih dekat ke meja Anda. Kami mengangkat nama asli makanan daerah, resep tradisional, dan cita rasa lokal melalui pengalaman pemesanan yang praktis dan modern.</p>
+          <p>Setiap sajian adalah bagian dari cerita tentang tradisi, keluarga, dan keramahan tanah Gorontalo.</p>
+          <a class="btn btn-gold" href="#gorontalo">Discover Gorontalo →</a>
+        </div>
+        <div class="story-art" role="img" aria-label="Pemandangan pesisir tropis Gorontalo"></div>
+      </div>
+      <div class="values">
+        <div class="value"><b>✿ Rasa Autentik</b><span>Menjaga identitas kuliner daerah.</span></div>
+        <div class="value"><b>♡ Cita Rasa Lokal</b><span>Mengangkat kekayaan resep tradisional.</span></div>
+        <div class="value"><b>✦ Layanan Praktis</b><span>Pemesanan mudah melalui WhatsApp.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="gorontalo">
+      <div class="section-head">
+        <div class="eyebrow">The land behind the flavor</div>
+        <h2>Gorontalo, Beautiful by Nature</h2>
+        <p>Dari pesisir biru hingga tradisi kuliner yang diwariskan lintas generasi.</p>
+      </div>
+      <div class="island-banner" role="img" aria-label="Pulau dan perairan tropis Gorontalo"></div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <div class="eyebrow">A glimpse of HANA</div>
+        <h2>Food &amp; Island Gallery</h2>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <div>
+          <h2>HANA</h2>
+          <div class="tagline">A Taste of Gorontalo, Served with Love.</div>
+          <p>Membawa cita rasa autentik Gorontalo ke meja Anda.</p>
+        </div>
+        <div>
+          <b>Contact &amp; Order</b>
+          <p>WhatsApp: 0857 1805 6221<br>Instagram: @hana.gorontalo<br>Gorontalo, Indonesia</p>
+          <a class="btn btn-gold" href="https://wa.me/6285718056221" target="_blank" rel="noopener">Chat WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> HANA. All rights reserved.</footer>
+  <a class="float-wa" href="https://wa.me/6285718056221" target="_blank" rel="noopener" aria-label="Chat WhatsApp HANA">☏ WhatsApp</a>
+
+  <div class="drawer-bg" id="drawerBg" role="dialog" aria-modal="true" aria-label="Keranjang belanja">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2>Shopping Cart</h2>
+        <button class="close" type="button" onclick="closeCart()" aria-label="Tutup keranjang">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="total"><span>Total</span><span id="cartTotal">Rp0</span></div>
+      <button class="btn checkout" type="button" onclick="startCheckout()">Lanjut ke Checkout</button>
+    </aside>
+  </div>
+
+  <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-label="Checkout">
+    <section class="modal">
+      <div class="drawer-head">
+        <h2>Checkout HANA</h2>
+        <button class="close" type="button" onclick="closeCheckout()" aria-label="Tutup checkout">×</button>
+      </div>
+      <form id="checkoutForm">
+        <div class="formgrid">
+          <div class="field"><label for="name">Nama lengkap *</label><input id="name" name="name" required autocomplete="name" placeholder="Nama penerima"></div>
+          <div class="field"><label for="phone">Nomor WhatsApp *</label><input id="phone" name="phone" required type="tel" placeholder="08xxxxxxxxxx"></div>
+          <div class="field full">
+            <label>Metode pemesanan *</label>
+            <div class="method">
+              <label><input type="radio" name="method" value="Take Away" checked> Take Away</label>
+              <label><input type="radio" name="method" value="Delivery"> Delivery</label>
+            </div>
+          </div>
+          <div class="field full" id="pickupFields"><label for="pickup">Waktu pengambilan *</label><input id="pickup" name="pickup" type="datetime-local"></div>
+          <div class="field full hidden" id="deliveryFields">
+            <label for="address">Alamat pengiriman *</label><textarea id="address" name="address" placeholder="Alamat lengkap pengiriman"></textarea>
+            <label for="addressNote">Catatan alamat (opsional)</label><input id="addressNote" name="addressNote" placeholder="Patokan, warna rumah, dan sebagainya">
+          </div>
+          <div class="field full"><label for="note">Catatan pesanan (opsional)</label><textarea id="note" name="note" placeholder="Catatan khusus untuk pesanan"></textarea></div>
+          <div class="field full"><label>Ringkasan belanja</label><div class="summary" id="checkoutSummary"></div></div>
+        </div>
+        <p class="checkout-note">Untuk Delivery, biaya pengiriman dikonfirmasi melalui WhatsApp. Total belum termasuk ongkir.</p>
+        <button class="btn checkout" type="submit">Konfirmasi Pesanan via WhatsApp</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
